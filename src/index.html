@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NovaSound — Стартап умных наушников</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#6ee7b7;
+      --accent-2:#60a5fa;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#071024 0%,var(--bg) 60%);color:#e6eef6; -webkit-font-smoothing:antialiased;}
+
+    /* layout */
+    .container{max-width:1100px;margin:0 auto;padding:40px 24px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo-mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#042031}
+    nav a{color:var(--muted);margin-left:20px;text-decoration:none;font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;margin-top:20px}
+    .hero h1{font-size:42px;margin:0 0 12px;line-height:1.02}
+    .tag{color:var(--accent);font-weight:700;margin-bottom:8px}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .cta-row{display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#032027;padding:12px 18px;border-radius:12px;border:none;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(96,165,250,0.12);}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* card mockup */
+    .mock{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:24px;box-shadow:0 8px 40px rgba(2,6,23,0.6);backdrop-filter: blur(6px)}
+    .mock img{width:100%;border-radius:12px;display:block}
+
+    /* features */
+    .features{display:flex;gap:16px;margin-top:38px}
+    .feature{flex:1;background:var(--card);padding:18px;border-radius:14px}
+    .feature h3{margin:0 0 8px}
+    .muted{color:var(--muted)}
+
+    /* sections */
+    section{margin-top:56px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+
+    /* investors */
+    .investors{display:flex;gap:12px;flex-wrap:wrap}
+    .metric{flex:1;min-width:180px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px}
+    .metric h4{margin:0;color:var(--accent)}
+    .metric p{margin:8px 0 0;color:var(--muted);font-size:14px}
+
+    /* testimonials */
+    .testimonials{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+    .test{min-width:260px;background:var(--glass);padding:16px;border-radius:12px}
+
+    footer{margin-top:64px;padding:24px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .mock{order:-1}
+      nav a{margin-left:12px}
+      .grid-2{grid-template-columns:1fr}
+    }
+
+    /* animations */
+    .logo-mark{transform:rotate(-8deg);animation:wobble 4s ease-in-out infinite}
+    @keyframes wobble{0%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.06)}100%{transform:rotate(-6deg) scale(1)}}
+
+    .btn{transition:transform .18s ease, box-shadow .18s ease}
+    .btn:hover{transform:translateY(-4px)}
+
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+
+    .reveal{opacity:0;transform:translateY(18px);animation:reveal .9s forwards}
+    .reveal.delay{animation-delay:.18s}
+    @keyframes reveal{to{opacity:1;transform:none}}
+
+    /* subtle gradient line */
+    .accent-line{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2));margin:22px 0}
+
+    /* investor pitch CTA */
+    .pitch{display:flex;gap:12px;align-items:center}
+    .download{background:transparent;border:1px dashed rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px}
+
+    /* badges */
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700;color:var(--accent);}
+
+    /* tiny interactions */
+    .dots{display:flex;gap:8px;align-items:center}
+    .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.06)}
+    .dot.active{background:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-mark">NS</div>
+        <div>
+          <div style="font-weight:800">NovaSound</div>
+          <div style="font-size:12px;color:var(--muted)">Умные наушники для музыки и фокуса</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#product">Продукт</a>
+        <a href="#clients">Клиенты</a>
+        <a href="#investors">Инвесторы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="tag">Новый стартап · 2025</div>
+          <h1 class="reveal">NovaSound — наушники, которые слышат вас</h1>
+          <p class="lead reveal delay">Активное шумоподавление, персональная настройка звука и 40 часов автономии. Созданы для создателей, путешественников и инвесторов, которые верят в звук будущего.</p>
+
+          <div class="cta-row">
+            <button class="btn">Купить предзаказ</button>
+            <button class="btn ghost">Узнать больше</button>
+          </div>
+
+          <div class="accent-line"></div>
+
+          <div style="display:flex;gap:14px;align-items:center;margin-top:12px">
+            <div>
+              <div style="font-weight:800;font-size:20px">$1.2M</div>
+              <div class="muted">собрано в seed</div>
+            </div>
+            <div style="width:1px;background:rgba(255,255,255,0.03);height:36px"></div>
+            <div>
+              <div style="font-weight:800;font-size:20px">40ч</div>
+              <div class="muted">время работы</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mock float" aria-hidden>
+          <img src="data:image/svg+xml;utf8, <svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect rx='20' width='100%' height='100%' fill='%230b1220'/><g fill='%236ee7b7' font-family='Inter' font-weight='700' font-size='44'><text x='50' y='120'>NovaSound</text></g><g fill='%23ffffff' opacity='0.06'><rect x='40' y='180' width='720' height='320' rx='14'/></g></svg>" alt="mockup">
+        </div>
+      </section>
+
+      <section id="product">
+        <div class="grid-2">
+          <div>
+            <h2>Особенности продукта</h2>
+            <p class="muted">Комбинация аппаратного дизайна и алгоритмов машинного обучения даёт звук, подстраивающийся под вас.</p>
+            <div class="features">
+              <div class="feature reveal">
+                <h3>Адаптивное ANC</h3>
+                <p class="muted">Отличное подавление шума с минимальной потерей детализации.</p>
+              </div>
+              <div class="feature reveal delay">
+                <h3>Персональный звук</h3>
+                <p class="muted">Точная настройка эквалайзера на базе профиля слуха.</p>
+              </div>
+              <div class="feature reveal">
+                <h3>40 часов автономии</h3>
+                <p class="muted">Быстрая зарядка и корпус с беспроводной зарядкой.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="mock" style="padding:18px">
+              <h3 style="margin-top:0">Технические характеристики</h3>
+              <ul class="muted">
+                <li>Частотный диапазон: 20 Гц — 40 кГц</li>
+                <li>Время работы: до 40 ч (ANC off)</li>
+                <li>Связь: Bluetooth 5.3, aptX Adaptive</li>
+                <li>Вес: 56 г</li>
+                <li>Сенсорное управление, голосовой ассистент</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="clients">
+        <h2>Для клиентов</h2>
+        <p class="muted">Покупателям мы предлагаем удобную поддержку, гарантию и персональные профили звука.</p>
+
+        <div class="testimonials">
+          <div class="test reveal">
+            <strong>Алина, звукорежиссер</strong>
+            <p class="muted">"Никаких лишних шумов — нейтрализация города впечатляет. Плюс удобная настройка под мой слух."</p>
+          </div>
+          <div class="test reveal delay">
+            <strong>Игорь, комьютер</strong>
+            <p class="muted">"Работаю в кофе и почти не слышу фоновый шум. Батарея держит весь день."</p>
+          </div>
+          <div class="test reveal">
+            <strong>Студентка Оля</strong>
+            <p class="muted">"Удобно учиться и слушать лекции — звук чистый, а задержка минимальна."</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="investors">
+        <h2>Для инвесторов</h2>
+        <p class="muted">Краткая презентация по ключевым метрикам и бизнес-модели.</p>
+
+        <div class="investors">
+          <div class="metric reveal">
+            <h4>Текущий раунд</h4>
+            <div style="font-weight:800;font-size:18px">Pre-Series A</div>
+            <p class="muted">Цель: $5M — масштабирование производства и маркетинга.</p>
+          </div>
+          <div class="metric reveal delay">
+            <h4>Unit Economics</h4>
+            <div style="font-weight:800;font-size:18px">Маржинальность: 45%</div>
+            <p class="muted">Снижение себестоимости при объёмах производства.</p>
+          </div>
+          <div class="metric reveal">
+            <h4>Рынок</h4>
+            <div style="font-weight:800;font-size:18px">ЦА: 20M+</div>
+            <p class="muted">Потенциальный рынок TWS и профессиональных наушников.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <div class="pitch">
+            <button class="btn">Связаться с командой</button>
+            <button class="download">Скачать Pitch Deck</button>
+          </div>
+          <div class="dots" style="margin-left:auto">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Контакты</h2>
+        <div class="grid-2">
+          <div>
+            <p class="muted">Хотите протестировать прототип или обсудить инвестиции? Напишите нам.</p>
+            <div class="mock" style="padding:16px">
+              <form onsubmit="event.preventDefault(); alert('Спасибо! Мы свяжемся с вами.')">
+                <label class="muted">Имя</label><br>
+                <input required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+                <label class="muted">Email</label><br>
+                <input type="email" required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit">
+                <label class="muted">Сообщение</label><br>
+                <textarea required style="width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;min-height:100px"></textarea>
+                <div style="display:flex;gap:10px;">
+                  <button class="btn" type="submit">Отправить</button>
+                  <button class="btn ghost" type="reset">Очистить</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div>
+            <div class="mock" style="padding:18px">
+              <h3 style="margin-top:0">Адрес</h3>
+              <p class="muted">г. Алматы, Казахстан<br>hello@novasound.example</p>
+              <h3>Социальные сети</h3>
+              <p class="muted">Twitter · LinkedIn · Instagram</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© 2025 NovaSound — Все права защищены</div>
+      <div class="muted">Политика конфиденциальности · Условия</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple reveal on scroll
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); })
+    },{threshold:0.12});
+    els.forEach(el=>{obs.observe(el);el.addEventListener('animationend', ()=>el.classList.remove('reveal'))});
+
+    // small interactive: pitch deck download mock
+    document.querySelectorAll('.download').forEach(btn=>{
+      btn.addEventListener('click', ()=>{ alert('Скачать: pitch_deck_novasound.pdf (демо)') })
+    })
+  </script>
+</body>
+</html>
